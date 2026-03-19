@@ -29,5 +29,8 @@ Desktop.ini
 *.mp4
 !docs/*.png
 
+# Experiments
+experiments/
+
 # Jupyter
 .ipynb_checkpoints/

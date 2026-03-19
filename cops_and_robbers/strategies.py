@@ -118,6 +118,8 @@ class GreedyRobberStrategy(Strategy):
 
     def initial_placement(self, game, cop_positions=None):
         if cop_positions is None:
+            # Эта стратегия — для грабителя; если вызвана для копов,
+            # делаем случайную расстановку как fallback.
             nodes = list(game.graph.nodes())
             return self.rng.sample(nodes, game.num_cops)
 
