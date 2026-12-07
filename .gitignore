@@ -1,36 +1,19 @@
-# Python
 __pycache__/
 *.py[cod]
-*.pyo
 *.egg-info/
-dist/
-build/
-*.egg
-
-# Virtual environment
-venv/
+.pytest_cache/
 .venv/
-env/
-
-# IDE
+venv/
+build/
+dist/
+.legacy/
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# OS
-Thumbs.db
-Desktop.ini
-.DS_Store
-
-# Matplotlib / output
-*.png
-*.gif
-*.mp4
-!docs/*.png
-
-# Experiments
-experiments/
-
-# Jupyter
-.ipynb_checkpoints/
+data/*
+!data/.gitkeep
+runs/*
+!runs/.gitkeep
+reports/*
+!reports/.gitkeep
+models/*
+!models/.gitkeep

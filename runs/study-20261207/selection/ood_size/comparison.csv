@@ -1,0 +1,9 @@
+mode,k,robber_policy,design,placement,turn_limit,method,graphs,episodes,captured,capture_fraction_per_graph,mean_restricted_turns_per_graph,mean_cop_decision_s_per_graph,replayed_episodes
+lazy,2,max_min_distance,paired,greedy_domination,24,best_fixed_train,814,814,619,0.7604422604422605,9.153562653562654,6.780631419392636e-05,814
+lazy,2,max_min_distance,paired,greedy_domination,24,ml,814,814,612,0.7518427518427518,9.305896805896806,6.724077676645496e-05,814
+lazy,2,max_min_distance,paired,greedy_domination,24,random,814,814,462,0.5675675675675675,12.987714987714988,4.887926425989856e-05,814
+lazy,2,max_min_distance,paired,greedy_domination,24,retrospective_oracle,814,814,646,0.7936117936117936,8.43980343980344,4.8055300775534456e-05,814
+ordinary,2,max_min_distance,paired,greedy_domination,24,best_fixed_train,814,814,751,0.9226044226044227,4.8071253071253075,0.00028455689323565286,814
+ordinary,2,max_min_distance,paired,greedy_domination,24,ml,814,814,743,0.9127764127764127,5.003685503685504,0.0002832911563753131,814
+ordinary,2,max_min_distance,paired,greedy_domination,24,random,814,814,493,0.6056511056511057,11.35135135135135,0.0002004550524321105,814
+ordinary,2,max_min_distance,paired,greedy_domination,24,retrospective_oracle,814,814,754,0.9262899262899262,4.696560196560196,0.0002530633517632684,814

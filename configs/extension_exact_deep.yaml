@@ -1,0 +1,25 @@
+master_seed: 2026120721
+graphs:
+  imports:
+    - {path: ../runs/collection-scale/data}
+    - {path: ../runs/study-20261207/scale/data}
+features:
+  legacy: false
+  groups: []
+  node_features: false
+exact:
+  modes: [ordinary, lazy]
+  max_k: 3
+  common_k: [2]
+  compute_domination: true
+  compute_capture_time: true
+  timeout_s: 180
+  max_states: 54000000
+  memory_limit_bytes: 4294967296
+verification: {enabled: false}
+simulation: {modes: [], cop_policies: []}
+resources:
+  workers: 4
+  max_total_wall_s: 7200
+  total_memory_limit_bytes: 5368709120
+  checkpoint_batch: 24

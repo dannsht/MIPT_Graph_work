@@ -1,0 +1,25 @@
+master_seed: 42
+graphs:
+  n: [50, 100, 250, 500]
+  alphas: [0.55, 0.7]
+  repeats: 4
+  max_generation_attempts: 500
+features:
+  exact_distances_max_n: 50
+  distance_samples: 24
+  triangles: false
+exact:
+  modes: []
+  compute_domination: false
+  compute_capture_time: false
+verification: {enabled: false}
+simulation:
+  k: [2, 3]
+  cop_policies: [greedy_distance_coordinate, safe_space_coordinate, guard_chase_coordinate, random_legal]
+  robber_policies: [safe_random, max_escape_options]
+  placement_policies: [greedy_domination]
+  repeats: 2
+  turn_limit: 100
+resources:
+  workers: 2
+  max_total_wall_s: 1800

@@ -1,0 +1,19 @@
+{
+  "phase": "budget_exhausted",
+  "graphs": 326,
+  "newly_resolved": {
+    "c": 74,
+    "c_L": 0,
+    "gamma": 8,
+    "capture_ordinary_min_k": 0,
+    "capture_lazy_min_k": 0
+  },
+  "fully_resolved": 6,
+  "budget_exhausted": true,
+  "task_statuses": {
+    "completed": 82,
+    "timeout": 42,
+    "skipped_budget": 8,
+    "interrupted": 1
+  }
+}

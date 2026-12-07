@@ -1,0 +1,44 @@
+master_seed: 20261206
+graphs:
+  n: [6]
+  p: [0.45]
+  alphas: [0.55]
+  alpha_mode: erdos_power_v2
+  repeats: 1
+  references:
+    - {family: singleton}
+    - {family: path, size: 5}
+    - {family: cycle, size: 4}
+    - {family: rook, size: 3}
+features:
+  groups: [basic, structural, expansion, coverage, expensive]
+  node_features: true
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 24
+  coverage:
+    k: [1, 2, 3]
+    pair_samples: 40
+    pair_exact_max_n: 32
+exact:
+  max_k: 3
+  common_k: [1, 2, 3]
+  timeout_s: 10
+  max_states: 40000
+verification:
+  n_max: 9
+  k: [1, 2]
+  cop_policies: [greedy_distance, safe_space]
+  scopes: [fixed, all]
+simulation:
+  k: [1, 2]
+  cop_policies: [greedy_distance, safe_space, separator]
+  robber_policies: [max_min_distance, safe_neighbor]
+  design: [paired]
+  repeats: 1
+  turn_limit: 12
+  save_moves: true
+  dynamics: {enabled: true, save_steps: true, radii: [1, 2, 3]}
+resources:
+  workers: 2
+  max_total_wall_s: 120

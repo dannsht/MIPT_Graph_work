@@ -1,0 +1,14 @@
+targets:
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+seed: 2026120711
+protocols: [iid, ood_size, ood_family]
+ood: {n: [28, 32], families: [barabasi_albert, watts_strogatz, stochastic_block]}
+verify_isomorphism_max_n: 32
+min_train_groups: 35
+min_eval_groups: 12
+models: [dummy, hist_gradient, lightgbm]
+boosting_iterations: 30
+permutation_repeats: 0

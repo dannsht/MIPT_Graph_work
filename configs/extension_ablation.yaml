@@ -1,0 +1,24 @@
+targets: [c_L]
+seed: 20261206
+protocols: [iid, ood_size, ood_family]
+ood:
+  n: [12]
+  families: [barabasi_albert]
+models: [dummy, degree_baseline, logistic, decision_tree, random_forest, hist_gradient, catboost, lightgbm, xgboost]
+ablations: [size_density, degree, structural, expansion, coverage, expensive, all]
+min_train_groups: 12
+min_eval_groups: 2
+min_class_groups: 3
+rare_class_policy: train_only
+tree_count: 24
+boosting_iterations: 32
+permutation_repeats: 2
+native_shap: true
+probe:
+  mode: ordinary
+  k: 1
+  cop_policy: safe_space
+  robber_policy: escape_space
+  placement: greedy_domination
+  design: paired
+  turn_limit: 20

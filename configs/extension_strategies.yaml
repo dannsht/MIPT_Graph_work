@@ -1,0 +1,49 @@
+master_seed: 2026120621
+graphs:
+  references:
+    - {family: path, size: 5}
+    - {family: cycle, size: 9}
+    - {family: cycle, size: 12}
+    - {family: rook, size: 3}
+    - {family: petersen}
+    - {family: hypercube, dimension: 3}
+features:
+  groups: [basic, expansion, coverage]
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 32
+  coverage:
+    k: [1, 2, 3, 4]
+    pair_samples: 80
+    pair_exact_max_n: 32
+exact:
+  max_k: 3
+  common_k: [1, 2, 3]
+  extra_common_k: [1]
+  max_states: 100000
+  timeout_s: 10
+verification:
+  n_max: 12
+  k: [2, 3]
+  cop_policies: [greedy_distance, separator, matching_based_pursuit]
+  scopes: [fixed]
+simulation:
+  k: [2, 3]
+  k_protocols: [configured, minimum, above_minimum]
+  above_minimum_offsets: [1]
+  cop_policies: [greedy_distance, greedy_domination, separator, matching_based_pursuit, limited_minimax]
+  robber_policies: [max_min_distance, fixed_policy_adversary]
+  placement_policies: [greedy_domination]
+  end_to_end_placements: {separator: degree}
+  design: [paired, end_to_end]
+  repeats: 1
+  turn_limit: 24
+  timeout_s: 8
+  minimax_depth: 2
+  minimax_nodes: 512
+  fixed_oracle_max_states: 50000
+  save_moves: true
+  dynamics: {enabled: true, save_steps: true, radii: [1, 2, 3, 4, 5]}
+resources:
+  workers: 2
+  max_total_wall_s: 180

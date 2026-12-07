@@ -1,0 +1,57 @@
+master_seed: 2026120673
+graphs:
+  n: [100, 500, 1000, 2000]
+  alphas: [0.45, 0.60]
+  alpha_mode: erdos_power_v2
+  repeats: 3
+  condition_on_connected: true
+  canonical_max_n: 0
+  graph6_max_n: 0
+  timeout_s: 40
+  memory_limit_bytes: 1073741824
+  references:
+    - {family: path, size: 50000}
+    - {family: path, size: 100000}
+  families:
+    - {family: barabasi_albert, size: 5000, attachment: 2, repeats: 3}
+    - {family: barabasi_albert, size: 10000, attachment: 2, repeats: 3}
+    - {family: barabasi_albert, size: 25000, attachment: 2, repeats: 2}
+    - {family: barabasi_albert, size: 50000, attachment: 2, repeats: 2}
+    - {family: barabasi_albert, size: 100000, attachment: 2, repeats: 1}
+    - {family: random_regular, size: 5000, degree: 3, repeats: 2}
+    - {family: random_regular, size: 25000, degree: 3, repeats: 2}
+    - {family: random_regular, size: 50000, degree: 3, repeats: 1}
+features:
+  legacy: false
+  groups: [basic, expansion, coverage]
+  basic: {timeout_s: 45, memory_limit_bytes: 1073741824}
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 24
+    cover_percent: []
+    timeout_s: 45
+    memory_limit_bytes: 1073741824
+  coverage:
+    k: [1, 2, 3, 4]
+    pair_samples: 128
+    pair_exact_max_n: 64
+    timeout_s: 60
+    memory_limit_bytes: 1073741824
+exact: {enabled: false}
+verification: {enabled: false}
+simulation:
+  modes: [ordinary, lazy]
+  k: [2]
+  cop_policies: [random_legal]
+  robber_policies: [random_legal]
+  design: [paired]
+  common_placement: random
+  repeats: 2
+  turn_limit: 32
+  timeout_s: 40
+  memory_limit_bytes: 1073741824
+resources:
+  workers: 2
+  max_total_wall_s: 720
+  total_memory_limit_bytes: 3221225472
+  checkpoint_batch: 32

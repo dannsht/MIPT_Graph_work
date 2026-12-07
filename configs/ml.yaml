@@ -1,0 +1,17 @@
+target: c_L
+seed: 42
+fractions: [0.70, 0.15, 0.15]
+protocols: [iid, ood]
+ood:
+  n: [10]
+  families: []
+  p_ranges: []
+  alpha_ranges: []
+verify_isomorphism_max_n: 40
+min_train_groups: 12
+min_eval_groups: 4
+min_class_groups: 3
+rare_class_policy: train_only
+permutation_repeats: 5
+tree_count: 120
+boosting_iterations: 100

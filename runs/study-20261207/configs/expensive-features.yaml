@@ -1,0 +1,15 @@
+master_seed: 2026120707
+graphs:
+  imports: [{path: ../features-input}]
+features:
+  groups: [expensive]
+  legacy: false
+  expensive: {exact_max_n: 22, cycle_max_n: 28, graphlet_max_n: 22, timeout_s: 4}
+exact: {enabled: false}
+verification: {enabled: false}
+simulation: {cop_policies: []}
+resources:
+  workers: 4
+  max_total_wall_s: 570
+  total_memory_limit_bytes: 2147483648
+  checkpoint_batch: 256

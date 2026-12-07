@@ -1,0 +1,56 @@
+master_seed: 2026120671
+graphs:
+  n: [10, 12, 14, 16, 18, 20, 22, 24, 28, 32]
+  p: [0.18, 0.25, 0.35, 0.45, 0.60]
+  alphas: [0.45, 0.55]
+  alpha_mode: erdos_power_v2
+  repeats: 56
+  condition_on_connected: true
+  max_generation_attempts: 350
+  references:
+    - {family: cycle, size: 9}
+    - {family: cycle, size: 12}
+    - {family: rook, size: 3}
+    - {family: rook, size: 4}
+    - {family: petersen}
+    - {family: hypercube, dimension: 4}
+  families:
+    - {family: random_regular, size: 14, degree: 3, repeats: 36}
+    - {family: random_regular, size: 18, degree: 3, repeats: 36}
+    - {family: random_regular, size: 22, degree: 3, repeats: 36}
+    - {family: random_regular, size: 26, degree: 3, repeats: 36}
+    - {family: barabasi_albert, size: 20, attachment: 2, repeats: 30}
+    - {family: barabasi_albert, size: 28, attachment: 2, repeats: 30}
+    - {family: watts_strogatz, size: 24, degree: 4, rewire: 0.25, repeats: 30}
+    - {family: stochastic_block, sizes: [12, 12], probabilities: [[0.55, 0.12], [0.12, 0.55]], repeats: 30}
+features:
+  groups: [basic, structural, expansion, coverage]
+  node_features: true
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 32
+  coverage:
+    k: [1, 2, 3, 4]
+    pair_samples: 96
+    pair_exact_max_n: 24
+exact:
+  max_k: 3
+  common_k: [2]
+  timeout_s: 6
+  max_states: 1100000
+  memory_limit_bytes: 536870912
+verification: {enabled: false}
+simulation:
+  modes: [ordinary, lazy]
+  k: [2]
+  cop_policies: [greedy_distance, safe_space]
+  robber_policies: [max_min_distance]
+  design: [paired]
+  repeats: 1
+  turn_limit: 24
+  timeout_s: 6
+resources:
+  workers: 8
+  max_total_wall_s: 1800
+  total_memory_limit_bytes: 3758096384
+  checkpoint_batch: 512

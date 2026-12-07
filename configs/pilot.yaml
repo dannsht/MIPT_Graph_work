@@ -1,0 +1,42 @@
+master_seed: 42
+graphs:
+  n: [6, 8, 10, 12, 16, 20, 24, 32]
+  p: [0.35, 0.65]
+  alphas: [0.55]
+  repeats: 10
+  max_generation_attempts: 500
+  references:
+    - {family: singleton}
+    - {family: complete, size: 5}
+    - {family: path, size: 5}
+    - {family: tree, size: 7}
+    - {family: star, size: 6}
+    - {family: cycle, size: 4}
+    - {family: cycle, size: 8}
+    - {family: petersen}
+    - {family: rook, size: 2}
+    - {family: rook, size: 3}
+    - {family: cylinder, cycle: 4, length: 3}
+exact:
+  max_k: 3
+  common_k: [2, 3]
+  max_states: 250000
+  timeout_s: 30
+  benchmark_win: true
+verification:
+  n_max: 10
+  k: [1, 2, 3]
+  scopes: [fixed, candidate_set]
+simulation:
+  k: [1, 2, 3]
+  cop_policies: [greedy_distance, greedy_coverage, safe_space, guard_chase, random_legal, optimal]
+  robber_policies: [safe_random, max_min_distance, max_escape_options, optimal_adversary]
+  design: [paired, end_to_end]
+  placement_policies: [greedy_domination]
+  end_to_end_placements: {guard_chase: degree, safe_space: farthest_first}
+  oracle_max_n: 10
+  repeats: 2
+  turn_limit: 40
+resources:
+  workers: 2
+  max_total_wall_s: 1800

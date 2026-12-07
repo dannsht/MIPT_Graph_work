@@ -1,0 +1,20 @@
+targets: [c, c_L, gamma]
+seed: 20261206
+protocols: [iid, ood_size, ood_family]
+ood:
+  n: [12]
+  families: [barabasi_albert]
+models: []
+min_train_groups: 12
+min_eval_groups: 2
+rare_class_policy: train_only
+permutation_repeats: 0
+gnn:
+  architectures: [gcn]
+  variants: [global]
+  device: auto
+  epochs: 8
+  batch_size: 12
+  hidden_dim: 24
+  depth: 2
+  multitask: true

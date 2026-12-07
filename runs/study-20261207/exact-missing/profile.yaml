@@ -1,0 +1,19 @@
+master_seed: 2026120722
+graphs:
+  imports: [{path: input}]
+features: {legacy: false, groups: [], node_features: false}
+exact:
+  modes: [ordinary, lazy]
+  max_k: 4
+  compute_domination: true
+  compute_capture_time: true
+  timeout_s: 240
+  max_states: 68000000
+  memory_limit_bytes: 5368709120
+verification: {enabled: false}
+simulation: {modes: [], cop_policies: []}
+resources:
+  workers: 4
+  max_total_wall_s: 7200
+  total_memory_limit_bytes: 5368709120
+  checkpoint_batch: 16

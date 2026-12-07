@@ -1,0 +1,21 @@
+targets: [c_L]
+seed: 20261206
+protocols: [iid, ood_size, ood_family]
+ood:
+  n: [12]
+  families: [barabasi_albert]
+models: [dummy, degree_baseline]
+ablations: [all]
+min_train_groups: 12
+min_eval_groups: 2
+min_class_groups: 3
+rare_class_policy: train_only
+permutation_repeats: 0
+gnn:
+  architectures: [gcn, gat, gin, graphsage]
+  variants: [topology, nodes, global]
+  device: auto
+  epochs: 20
+  batch_size: 16
+  hidden_dim: 32
+  depth: 3

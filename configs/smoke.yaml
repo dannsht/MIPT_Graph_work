@@ -1,0 +1,31 @@
+master_seed: 42
+graphs:
+  n: [5, 6]
+  p: [0.5]
+  repeats: 1
+  references:
+    - {family: singleton}
+    - {family: complete, size: 4}
+    - {family: path, size: 5}
+    - {family: star, size: 5}
+    - {family: cycle, size: 4}
+exact:
+  max_k: 2
+  common_k: [2]
+  timeout_s: 15
+  max_states: 50000
+verification:
+  n_max: 6
+  k: [1, 2]
+  scopes: [fixed, all]
+simulation:
+  k: [1, 2]
+  cop_policies: [greedy_distance, safe_space]
+  robber_policies: [safe_random, max_escape_options]
+  placement_policies: [degree]
+  repeats: 1
+  turn_limit: 12
+  save_moves: true
+resources:
+  workers: 2
+  max_total_wall_s: 180

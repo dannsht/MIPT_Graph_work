@@ -1,0 +1,14 @@
+targets:
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: random_legal, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: random_legal, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+seed: 20261206
+protocols: [iid]
+models: [dummy, hist_gradient]
+boosting_iterations: 24
+min_train_groups: 12
+min_eval_groups: 2
+permutation_repeats: 0

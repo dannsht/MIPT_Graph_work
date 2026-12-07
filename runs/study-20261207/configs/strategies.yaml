@@ -1,0 +1,37 @@
+master_seed: 2026120704
+graphs:
+  imports: [{path: ../strategy-input}]
+features:
+  groups: []
+  legacy: false
+exact:
+  max_k: 3
+  common_k: [1, 2, 3]
+  timeout_s: 9
+  max_states: 520000
+  memory_limit_bytes: 536870912
+verification:
+  enabled: true
+  n_max: 14
+  k: [1, 2]
+  cop_policies: [greedy_distance, greedy_coverage, safe_space, guard_chase, separator, matching_based_pursuit, limited_minimax]
+  scopes: [fixed]
+  timeout_s: 4
+  max_states: 13000
+simulation:
+  modes: [ordinary, lazy]
+  k: [1, 2, 3]
+  cop_policies: [greedy_distance, greedy_distance_coordinate, greedy_coverage, safe_space, safe_space_coordinate, guard_chase, separator, matching_based_pursuit, limited_minimax, random_capture_first, random_legal]
+  robber_policies: [max_min_distance, safe_random, escape_space]
+  design: [paired]
+  repeats: 3
+  turn_limit: 24
+  timeout_s: 4
+  minimax_depth: 2
+  minimax_nodes: 256
+  dynamics: {enabled: true, save_steps: false, radii: [1, 2, 3, 4, 5]}
+resources:
+  workers: 5
+  max_total_wall_s: 1050
+  total_memory_limit_bytes: 2684354560
+  checkpoint_batch: 256

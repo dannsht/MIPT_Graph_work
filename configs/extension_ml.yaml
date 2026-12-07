@@ -1,0 +1,23 @@
+targets:
+  - c
+  - c_L
+  - gamma
+  - gap_lazy
+  - ratio_lazy
+  - {name: capture_time, mode: lazy, k: 2}
+  - {name: capture_probability, mode: lazy, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+  - {name: strategy_efficiency, metric: restricted_mean_capture_time, mode: lazy, k: 2, cop_policy: greedy_distance, robber_policy: max_min_distance, design: paired, placement: greedy_domination, turn_limit: 20}
+seed: 20261206
+protocols: [iid, ood_size, ood_family]
+ood:
+  n: [12]
+  families: [barabasi_albert]
+models: [dummy, degree_baseline, logistic, decision_tree, random_forest, hist_gradient]
+ablations: [all]
+min_train_groups: 12
+min_eval_groups: 2
+min_class_groups: 3
+rare_class_policy: train_only
+tree_count: 24
+boosting_iterations: 32
+permutation_repeats: 2

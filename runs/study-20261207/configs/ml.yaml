@@ -1,0 +1,34 @@
+targets:
+  - c
+  - c_L
+  - gamma
+  - {name: capture_time, mode: ordinary, k: 2}
+  - {name: capture_time, mode: lazy, k: 2}
+  - {name: capture_probability, mode: ordinary, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: capture_probability, mode: lazy, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: strategy_efficiency, mode: ordinary, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+  - {name: strategy_efficiency, mode: lazy, k: 2, cop_policy: safe_space, robber_policy: max_min_distance, turn_limit: 24}
+seed: 2026120711
+protocols: [iid, ood_size, ood_family]
+ood: {n: [28, 32, 50, 64], families: [barabasi_albert, watts_strogatz, stochastic_block]}
+verify_isomorphism_max_n: 32
+min_train_groups: 35
+min_eval_groups: 12
+min_class_groups: 3
+rare_class_policy: train_only
+models: [dummy, degree_baseline, random_forest, hist_gradient, lightgbm]
+ablations: [size_density, degree, structural, expansion, coverage, all]
+ablation_model: lightgbm
+tree_count: 32
+boosting_iterations: 30
+permutation_repeats: 0
+native_shap: true
+gnn:
+  architectures: [gcn, graphsage]
+  variants: [global]
+  device: cuda
+  epochs: 7
+  batch_size: 64
+  hidden_dim: 24
+  depth: 2
+  patience: 3

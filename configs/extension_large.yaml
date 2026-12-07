@@ -1,0 +1,40 @@
+master_seed: 2026120622
+graphs:
+  n: [100, 500, 1000]
+  alphas: [0.45, 0.60]
+  alpha_mode: erdos_power_v2
+  repeats: 2
+  references:
+    - {family: path, size: 25000}
+features:
+  legacy: false
+  groups: [basic, expansion, coverage]
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 32
+    cover_percent: []
+    timeout_s: 20
+  coverage:
+    k: [1, 2, 3, 4]
+    pair_samples: 64
+    pair_exact_max_n: 64
+    timeout_s: 30
+exact:
+  enabled: false
+  modes: []
+  compute_domination: false
+  compute_capture_time: false
+verification: {enabled: false}
+simulation:
+  modes: [lazy]
+  k: [2]
+  cop_policies: [random_legal]
+  robber_policies: [random_legal]
+  design: [paired]
+  common_placement: random
+  repeats: 1
+  turn_limit: 24
+resources:
+  workers: 2
+  max_total_wall_s: 180
+  total_memory_limit_bytes: 1073741824

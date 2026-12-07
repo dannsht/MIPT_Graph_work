@@ -1,0 +1,67 @@
+master_seed: 2026120619
+graphs:
+  n: [6, 8, 10, 12]
+  p: [0.30, 0.60]
+  alphas: [0.55]
+  alpha_mode: erdos_power_v2
+  repeats: 3
+  max_generation_attempts: 150
+  references:
+    - {family: singleton}
+    - {family: complete, size: 5}
+    - {family: path, size: 5}
+    - {family: tree, size: 7}
+    - {family: cycle, size: 4}
+    - {family: cycle, size: 9}
+    - {family: cycle, size: 12}
+    - {family: rook, size: 3}
+    - {family: queen, size: 3}
+    - {family: petersen}
+    - {family: cylinder, cycle: 4, length: 2}
+    - {family: hypercube, dimension: 3}
+  families:
+    - {family: random_regular, size: 10, degree: 3, repeats: 3}
+    - {family: barabasi_albert, size: 10, attachment: 2, repeats: 3}
+    - {family: watts_strogatz, size: 10, degree: 4, rewire: 0.3, repeats: 3}
+    - {family: stochastic_block, sizes: [5, 5], probabilities: [[0.7, 0.2], [0.2, 0.7]], repeats: 3}
+features:
+  groups: [basic, structural, expansion, coverage, expensive]
+  node_features: true
+  expansion:
+    radii: [1, 2, 3, 4, 5]
+    sample_size: 32
+  coverage:
+    k: [1, 2, 3, 4]
+    pair_samples: 80
+    pair_exact_max_n: 32
+  expensive:
+    exact_max_n: 16
+    cycle_max_n: 16
+    graphlet_max_n: 16
+    timeout_s: 8
+exact:
+  max_k: 3
+  common_k: [1, 2, 3]
+  extra_common_k: [1]
+  max_states: 100000
+  benchmark_win: true
+  timeout_s: 10
+verification:
+  n_max: 10
+  k: [1, 2]
+  cop_policies: [greedy_distance, safe_space]
+  scopes: [fixed]
+simulation:
+  k: [1, 2]
+  cop_policies: [greedy_distance, safe_space, guard_chase, separator, matching_based_pursuit, random_legal]
+  robber_policies: [max_min_distance, escape_space]
+  placement_policies: [greedy_domination]
+  end_to_end_placements: {guard_chase: degree}
+  design: [paired, end_to_end]
+  repeats: 1
+  turn_limit: 20
+  dynamics: {enabled: true, save_steps: false, radii: [1, 2, 3, 4, 5]}
+resources:
+  workers: 2
+  max_total_wall_s: 300
+  total_memory_limit_bytes: 1073741824
