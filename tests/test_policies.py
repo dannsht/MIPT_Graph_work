@@ -74,6 +74,22 @@ def test_censored_stochastic_repeats_and_proven_cycles():
     assert result["capture_time_cop_turns"] is None
 
 
+@pytest.mark.parametrize("policy", ["random_legal", "random_capture_first"])
+def test_one_cop_uses_the_same_seeded_moves_in_both_modes(policy):
+    board = Board(nx.path_graph(5))
+    ordinary, lazy = (
+        simulate(board, mode, State((2,), 0), CopPolicy(policy), RobberStay(), 1, 2, 6, True)
+        for mode in ("ordinary", "lazy")
+    )
+    assert ordinary[1]
+    fields = ("phase", "cops_after_json", "robber_after", "captured")
+    assert [tuple(move[field] for field in fields) for move in ordinary[1]] == [
+        tuple(move[field] for field in fields) for move in lazy[1]
+    ]
+    assert ordinary[0]["outcome"] == lazy[0]["outcome"]
+    assert ordinary[0]["capture_time_cop_turns"] == lazy[0]["capture_time_cop_turns"]
+
+
 def test_capture_on_robber_move_or_placement():
     board = Board(nx.path_graph(2))
     result, trace = simulate(board, "lazy", State((0,), 1), Pass(), RobberSuicide(), 1, 2, 1, True)

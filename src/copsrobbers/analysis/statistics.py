@@ -5,6 +5,7 @@ from collections import defaultdict
 from statistics import fmean, median
 
 from copsrobbers.identity import seed
+from copsrobbers.strategies.cops import JOINT_MOVE_LIMIT_ERROR
 
 BOOTSTRAP_REPEATS = 500
 CONFIDENCE_LEVEL = 0.95
@@ -15,7 +16,7 @@ STRATEGY_KEYS = (
 )
 STRATEGY_FIELDS = (
     *STRATEGY_KEYS, "n_episodes", "n_graphs", "n_samples", "n_valid", "n_captured", "n_uncaptured",
-    "n_turn_limit", "n_proven_cycles", "n_errors", "n_timeouts", "capture_fraction", "capture_ci_low",
+    "n_turn_limit", "n_proven_cycles", "n_errors", "n_timeouts", "n_joint_move_limits", "capture_fraction", "capture_ci_low",
     "capture_ci_high", "confidence_level", "bootstrap_repeats", "mean_capture_turns_conditional",
     "median_capture_turns_conditional", "capture_turns_q25_conditional", "capture_turns_q75_conditional",
     "capture_turns_q90_conditional", "restricted_mean_capture_turns", "mean_cop_moves",
@@ -71,6 +72,9 @@ def summarize_strategies(rows):
             n_uncaptured=len(valid) - len(captures), n_turn_limit=sum(row["outcome"] == "turn_limit" for row in valid),
             n_proven_cycles=sum(row["outcome"] == "proven_policy_cycle" for row in valid),
             n_errors=len(episodes) - len(valid), n_timeouts=sum(row["outcome"] == "timeout" for row in episodes),
+            n_joint_move_limits=sum(row["outcome"] == "error"
+                                    and (row.get("error_message") or "").startswith(JOINT_MOVE_LIMIT_ERROR)
+                                    for row in episodes),
             capture_fraction=len(captures) / len(valid) if valid else None, capture_ci_low=low, capture_ci_high=high,
             confidence_level=CONFIDENCE_LEVEL if low is not None else None,
             bootstrap_repeats=BOOTSTRAP_REPEATS if low is not None else None,

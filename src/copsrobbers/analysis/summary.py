@@ -219,6 +219,8 @@ def _episode_pairs(strategy):
         if ("ordinary",) not in modes or ("lazy",) not in modes:
             continue
         ordinary, lazy = modes["ordinary",], modes["lazy",]
+        if ordinary["outcome"] not in GAME_OUTCOMES or lazy["outcome"] not in GAME_OUTCOMES:
+            continue
         a, b = ordinary["capture_time_cop_turns"], lazy["capture_time_cop_turns"]
         output.append(dict(zip(PAIR_KEYS, key), ordinary_outcome=ordinary["outcome"], lazy_outcome=lazy["outcome"],
                            ordinary_turns=a, lazy_turns=b, delta_turns=b - a if a is not None and b is not None else None))
@@ -242,12 +244,13 @@ def analyze(data_directory, output):
     usage = _solver_usage(exact, sample_data)
     benchmark = _backend_benchmark(exact, graph_data)
     strategy_summary = summarize_strategies(strategy)
+    pairs = _episode_pairs(strategy)
     tables = {
         "label_coverage": (COVERAGE_FIELDS, coverage), "capture_by_grid": (CAPTURE_GRID_FIELDS, capture),
         "capture_by_structure": (STRUCTURE_FIELDS, _capture_by_structure(sample_data, compare)),
         "formal_strategy": (FORMAL_FIELDS, formal), "heuristic_cop_numbers": (POLICY_NUMBER_FIELDS, _policy_numbers(verify, graph_data)),
         "solver_usage": (SOLVER_FIELDS, usage), "solver_backend_comparison": (BENCHMARK_FIELDS, benchmark),
-        "paired_episodes": (PAIR_FIELDS, _episode_pairs(strategy)), "strategy_summary": (STRATEGY_FIELDS, strategy_summary),
+        "paired_episodes": (PAIR_FIELDS, pairs), "strategy_summary": (STRATEGY_FIELDS, strategy_summary),
     }
     for name, (fields, rows) in tables.items():
         write_rows(output / f"{name}.csv", fields, rows)
@@ -264,6 +267,8 @@ def analyze(data_directory, output):
         f"Завершено **{completed}** из **{len(exact)}** задач точного решения и доминирования.",
         f"Зарегистрировано **{len(strategy)}** эпизодов."
         + (f" Исходы — {outcome_summary}." if outcome_summary else ""),
+        f"Лимит перебора ходов прервал **{sum(row['n_joint_move_limits'] for row in strategy_summary)}** эпизодов. "
+        f"Игровые исходы в обоих режимах доступны для **{len(pairs)}** пар. [Парные эпизоды](paired_episodes.csv)",
         f"Пар с конечными точными временами при одинаковом k **{finite_pairs['same_k']}**, "
         f"при минимальных k **{finite_pairs['minimum_k']}**.", "",
         "Покрытие и ограничения по сетке приведены в [label_coverage.csv](label_coverage.csv). "

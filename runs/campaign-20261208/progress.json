@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-08T06:31:20.886013+00:00",
+  "deadline_utc": "2026-12-08T16:31:20.886013+00:00",
+  "fingerprints": {
+    "code_sha256": "7c0fbab324799573d495d5e5437e78df6c9800d3890995cecd1650ce929e8d18",
+    "plan_sha256": "c3acd26138c4b19ca8b5e3f5570929a871d92c2ea3792995ff570ac4e45f08f6",
+    "inventory_driver_sha256": "d282de14e91dab579c2a0400b8f3ece0082c173bf5ab4679703e77328c8f6600",
+    "campaign_driver_sha256": "08391bccca7939ae16b687e39b099b3411de09ea6e7ab325746ba259f75b0f99"
+  },
+  "phase": "budget_exhausted",
+  "workers": 20,
+  "updated_utc": "2026-12-08T16:31:17.832255+00:00",
+  "remaining_s": 3,
+  "baseline_unique": 4666,
+  "unique_graphs": 20000,
+  "cells_completed": 276,
+  "grid_cells": 276,
+  "generation_round": 2,
+  "added_unique": 15334,
+  "active_job": null,
+  "published_shards": 309,
+  "exact_label_rows": 20000,
+  "completed_episodes": 3620512,
+  "attempted_episodes": 3790928,
+  "all_three_proven": 15572
+}

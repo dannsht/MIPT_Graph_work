@@ -218,15 +218,15 @@ def _validate_labels(data):
 
 def _validate_features(data, indexes):
     runtime = indexes["feature_runtime"]
+    result_statuses = {"exact", "estimated", "bounded", "heuristic", "numeric", "partial", "computed"}
     for row in data["feature_runtime"]:
         task = indexes["tasks"].get((row["task_id"],))
         demand(task is not None and task["task_type"] == "feature_group" and task["graph_id"] == row["graph_id"],
                "Feature runtime has no corresponding feature group task")
-        demand(row["status"] in TASK_STATUSES | {"exact", "estimated", "bounded", "heuristic", "numeric",
-                                                "partial", "computed"}, "Invalid feature status")
+        demand(row["status"] in TASK_STATUSES | result_statuses, "Invalid feature status")
         lower, upper = row["lower_bound"], row["upper_bound"]
         demand(lower is None or upper is None or lower <= upper, "Invalid feature bound interval")
-        if row["operation"] in INVARIANTS:
+        if row["operation"] in INVARIANTS and row["status"] in result_statuses | {"completed"}:
             key = row["graph_id"], row["feature_version"], row["operation"]
             demand(key in indexes["features_expensive"], "Feature status has no corresponding invariant row")
     for row in data["features_expensive"]:

@@ -10,7 +10,8 @@ DETERMINISTIC |= {f"{name}_coordinate" for name in DETERMINISTIC - {"optimal"}}
 EXTENDED_COP_POLICIES = {"greedy_domination", "separator", "matching_based_pursuit", "limited_minimax"}
 DETERMINISTIC |= EXTENDED_COP_POLICIES
 COP_POLICIES = DETERMINISTIC | {"random_legal", "random_capture_first"}
-POLICY_VERSION = "1"
+POLICY_VERSION = "2"
+JOINT_MOVE_LIMIT_ERROR = "Joint move limit exceeded for "
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,9 @@ class CopPolicy:
 
     def choose_move(self, graph, cops, robber, mode, rng):
         board = graph
+        # A single cop uses the same move ordering and budget in both modes.
+        if mode == Mode.LAZY and len(cops) == 1:
+            mode = Mode.ORDINARY
         if self.name != "random_legal":
             # The lexicographically smallest single-coordinate capture
             # is sufficient in either mode and keeps the other cops in place.
@@ -58,8 +62,9 @@ class CopPolicy:
                 candidates = (move[:i] + (v,) + move[i + 1:] for v in board.closed[cop])
                 move = min(candidates, key=score)
             return move
-        if board.move_count(cops, mode) > self.joint_move_limit:
-            raise ValueError(f"Joint move limit exceeded for {self.name}")
+        move_count = board.move_count(cops, mode)
+        if move_count > self.joint_move_limit:
+            raise ValueError(f"{JOINT_MOVE_LIMIT_ERROR}{self.name} ({move_count} > {self.joint_move_limit})")
         return min(board.cop_moves(cops, mode), key=score)
 
     def _score(self, board, cops, robber):

@@ -200,6 +200,40 @@ def test_paired_time_interval_is_independent_of_sample_order():
     assert first == second
 
 
+def test_feature_timeouts_and_move_limits_preserve_export_and_valid_pairs(tmp_path):
+    config = write_config(tmp_path, {
+        "graphs": {"references": [{"family": "path", "size": 5}]},
+        "features": {"legacy": False, "groups": ["expensive"], "expensive": {"timeout_s": 0.000001}},
+        "exact": {"enabled": False},
+        "verification": {"enabled": False},
+        "simulation": {
+            "k": [1, 2], "design": ["paired"], "repeats": 1, "turn_limit": 4,
+            "cop_policies": ["greedy_distance"], "robber_policies": ["safe_random"],
+            "common_placement": "fixed", "fixed_starts": {1: [2], 2: [2, 2]},
+            "robber_start": "fixed", "fixed_robber": 0, "joint_move_limit": 5,
+        },
+        "resources": {"workers": 1},
+    })
+    run = tmp_path / "run"
+    command("experiment", "--config", config, "--run-dir", run)
+    data = validate(run / "data")
+    treewidth, = [row for row in data["feature_runtime"] if row["operation"] == "treewidth"]
+    assert treewidth["status"] == "timeout"
+    assert not data["features_expensive"]
+
+    limited, = [row for row in data["episodes"] if row["outcome"] == "error"]
+    assert (limited["mode"], limited["k"], limited["capture_time_cop_turns"]) == ("ordinary", 2, None)
+    assert "9 > 5" in limited["error_message"]
+    summary, = [row for row in load_table(run / "data", "strategy_summary")
+                if row["mode"] == "ordinary" and row["k"] == 2]
+    assert summary["n_joint_move_limits"] == summary["n_errors"] == "1"
+    assert summary["n_valid"] == "0" and summary["capture_fraction"] is None
+
+    pair, = load_table(run / "report", "paired_episodes")
+    assert pair["k"] == 1
+    assert pair["ordinary_outcome"] == pair["lazy_outcome"] == "captured"
+
+
 @pytest.mark.parametrize("limits, status", [
     ({"total_memory_limit_bytes": 8 * 1024**2}, "skipped_budget"),
     ({"max_total_wall_s": 0.000001}, "pending"),
